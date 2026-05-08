@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Glean for Sales Teams — Dell & Databricks</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #f5f5f7;
+      color: #1d1d1f;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      background: #1d1d1f;
+      color: #f5f5f7;
+      padding: 72px 40px 64px;
+      text-align: center;
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #86868b;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+    .hero h1 span {
+      background: linear-gradient(90deg, #4f8ef7 0%, #a78bfa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-sub {
+      font-size: 17px;
+      color: #86868b;
+      max-width: 560px;
+      margin: 0 auto;
+      line-height: 1.55;
+    }
+
+    /* ── Shared ── */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    /* ── Global stats bar ── */
+    .stats-bar {
+      background: #fff;
+      border-bottom: 1px solid rgba(0,0,0,0.07);
+      padding: 36px 40px;
+    }
+    .stats-bar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+    .stat-item {
+      text-align: center;
+      opacity: 0;
+      animation: fadeUp 0.5s ease forwards;
+    }
+    .stat-item:nth-child(1) { animation-delay: 0.1s; }
+    .stat-item:nth-child(2) { animation-delay: 0.2s; }
+    .stat-item:nth-child(3) { animation-delay: 0.3s; }
+    .stat-item:nth-child(4) { animation-delay: 0.4s; }
+    .stat-num {
+      font-size: 36px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #1d1d1f;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .stat-label {
+      font-size: 12px;
+      color: #86868b;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* ── Company sections ── */
+    .company-section {
+      padding: 72px 0 56px;
+    }
+    .company-section:nth-child(odd) {
+      background: #f5f5f7;
+    }
+    .company-section:nth-child(even) {
+      background: #fff;
+    }
+
+    .company-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 24px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+    .company-logo-badge {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 800;
+      flex-shrink: 0;
+      letter-spacing: -0.03em;
+    }
+    .dell-badge { background: #0076CE; color: #fff; font-size: 16px; }
+    .dbx-badge { background: #FF3621; color: #fff; font-size: 15px; }
+
+    .company-title-group h2 {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.1;
+    }
+    .company-tagline {
+      font-size: 14px;
+      color: #6e6e73;
+      margin-top: 4px;
+    }
+
+    /* ── Grid ── */
+    .use-case-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+
+    .uc-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04);
+      border: 1px solid rgba(0,0,0,0.05);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      cursor: default;
+      opacity: 0;
+      animation: fadeUp 0.45s ease forwards;
+    }
+    .company-section:nth-child(even) .uc-card {
+      background: #f5f5f7;
+    }
+    .uc-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.09), 0 12px 32px rgba(0,0,0,0.07);
+    }
+    .uc-card:nth-child(1) { animation-delay: 0.05s; }
+    .uc-card:nth-child(2) { animation-delay: 0.1s; }
+    .uc-card:nth-child(3) { animation-delay: 0.15s; }
+    .uc-card:nth-child(4) { animation-delay: 0.2s; }
+    .uc-card:nth-child(5) { animation-delay: 0.25s; }
+    .uc-card:nth-child(6) { animation-delay: 0.3s; }
+
+    .uc-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      margin-bottom: 14px;
+    }
+    .dell-icon { background: rgba(0, 118, 206, 0.1); }
+    .dbx-icon { background: rgba(255, 54, 33, 0.1); }
+
+    .uc-title {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #1d1d1f;
+    }
+    .uc-desc {
+      font-size: 13.5px;
+      color: #6e6e73;
+      line-height: 1.55;
+    }
+
+    /* ── Metrics row ── */
+    .metrics-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+    .metric-pill {
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-size: 13px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .dell-pill { background: rgba(0, 118, 206, 0.09); color: #005fa8; }
+    .dbx-pill { background: rgba(255, 54, 33, 0.09); color: #c2280e; }
+
+    /* ── Quote ── */
+    .quote-block {
+      border-radius: 14px;
+      padding: 28px 32px;
+      position: relative;
+      margin-top: 8px;
+    }
+    .dell-quote { background: rgba(0, 118, 206, 0.06); border-left: 3px solid #0076CE; }
+    .dbx-quote { background: rgba(255, 54, 33, 0.06); border-left: 3px solid #FF3621; }
+    .quote-text {
+      font-size: 16px;
+      line-height: 1.6;
+      color: #1d1d1f;
+      font-style: italic;
+      margin-bottom: 12px;
+    }
+    .quote-attr {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #6e6e73;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+    }
+
+    /* ── Section divider ── */
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #86868b;
+      margin-bottom: 20px;
+    }
+
+    /* ── Footer ── */
+    .footer {
+      background: #1d1d1f;
+      color: #86868b;
+      text-align: center;
+      padding: 36px 24px;
+      font-size: 13px;
+    }
+    .footer strong { color: #f5f5f7; }
+
+    /* ── Keyframes ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero-content {
+      opacity: 0;
+      animation: fadeUp 0.6s ease 0.05s forwards;
+    }
+
+    @media (max-width: 640px) {
+      .hero { padding: 52px 24px 44px; }
+      .container { padding: 0 24px; }
+      .stats-bar { padding: 28px 24px; }
+      .use-case-grid { grid-template-columns: 1fr; }
+      .metrics-row { gap: 8px; }
+      .company-section { padding: 52px 0 40px; }
+    }
+
+    @media print {
+      @page { margin: 0; size: 8.5in 999in; }
+      body { margin: 0; padding: 0.4in 0.6in; background: #fff; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .container, .dashboard, main { max-width: 100% !important; width: 100% !important; }
+      .uc-card, [class*="card"] { padding: 18px !important; box-shadow: none !important; border: 1px solid rgba(0,0,0,0.08); }
+      [class*="fade"], [class*="animate"] { opacity: 1 !important; transform: none !important; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      button, [role="button"] { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Hero ── -->
+<section class="hero">
+  <div class="hero-content">
+    <span class="hero-eyebrow">Customer Success · Sales Teams</span>
+    <h1>How <span>Glean</span> Powers<br>World-Class Sales Teams</h1>
+    <p class="hero-sub">Real use cases, real outcomes — from two of Glean's most successful enterprise deployments in the sales org.</p>
+  </div>
+</section>
+
+<!-- ── Combined stats bar ── -->
+<div class="stats-bar">
+  <div class="stats-bar-inner">
+    <div class="stat-item">
+      <div class="stat-num">$300M</div>
+      <div class="stat-label">ROI identified at Dell</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">26K</div>
+      <div class="stat-label">Dell sellers on Glean</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">50%</div>
+      <div class="stat-label">Faster onboarding at Databricks</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">93%</div>
+      <div class="stat-label">Databricks monthly active users</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     DELL SECTION
+════════════════════════════════ -->
+<section class="company-section">
+  <div class="container">
+
+    <div class="company-header">
+      <div class="company-logo-badge dell-badge">Dell</div>
+      <div class="company-title-group">
+        <h2>Dell Technologies</h2>
+        <p class="company-tagline">26,000-seat deployment · #1 AI tool across all of Dell · $11M TCV</p>
+      </div>
+    </div>
+
+    <p class="section-label">Key use cases</p>
+    <div class="use-case-grid">
+
+      <div class="uc-card">
+        <div class="uc-icon dell-icon">💬</div>
+        <div class="uc-title">Dell SalesChat — AI Sales Assistant</div>
+        <div class="uc-desc">White-labeled Glean powering a conversational AI assistant for 26,000 GTM sellers, connecting 20+ data sources into a single natural language interface.</div>
+      </div>
+
+      <div class="uc-card">
+        <div class="uc-icon dell-icon">🔍</div>
+        <div class="uc-title">Unified Search Across 20+ Sources</div>
+        <div class="uc-desc">Single search surface spanning SharePoint, Teams, Klue, AEM, Salesforce, OneDrive, Zoom, InfoHub, and proprietary tools — ending the era of tab-hunting.</div>
+      </div>
+
+      <div class="uc-card">
+        <div class="uc-icon dell-icon">🤖</div>
+        <div class="uc-title">HTA (Help-To-Answer) Agent</div>
+        <div class="uc-desc">Handles thousands of seller product queries daily, understands Dell's internal language and acronyms, and surfaces the right doc to move campaigns forward — saving 62,000 hours in 8 weeks.</div>
+      </div>
+
+      <div class="uc-card">
+        <div class="uc-icon dell-icon">🔄</div>
+        <div class="uc-title">CSG Tech Refresh Agent</div>
+        <div class="uc-desc">Purpose-built for Dell's technology refresh sales segment, improving answer consistency and quality to accelerate deal velocity across the CSG portfolio.</div>
+      </div>
+
+      <div class="uc-card">
+        <div class="uc-icon dell-icon">🏆</div>
+        <div class="uc-title">Competitive Intelligence via Klue</div>
+        <div class="uc-desc">Sellers get instant answers on competitive positioning for hardware, servers, storage, and laptops — without leaving their workflow or waiting on product teams.</div>
+      </div>
+
+      <div class="uc-card">
+        <div class="uc-icon dell-icon">📂</div>
+        <div class="uc-title">Sales Collateral Retrieval (AEM)</div>
+        <div class="uc-desc">Instant access to pitch decks, datasheets, and enablement content via the AEM connector — cutting the time spent hunting through hundreds of product documents.</div>
+      </div>
+
+    </div>
+
+    <!-- Metrics -->
+    <p class="section-label">Outcomes</p>
+    <div class="metrics-row">
+      <span class="metric-pill dell-pill">⚡ 62K hours saved in 8 weeks (HTA Agent)</span>
+      <span class="metric-pill dell-pill">📉 50% reduction in search time</span>
+      <span class="metric-pill dell-pill">🚀 Deployed to 20K sellers in 30 days</span>
+      <span class="metric-pill dell-pill">✅ 90%+ search accuracy (vs 70% with IBM)</span>
+      <span class="metric-pill dell-pill">📊 45 NPS for agents vs. 32 overall Dell NPS</span>
+      <span class="metric-pill dell-pill">💰 $300M ROI identified (Bain analysis)</span>
+    </div>
+
+    <!-- Quote -->
+    <div class="quote-block dell-quote">
+      <p class="quote-text">"We've seen firsthand how Glean's AI platform accelerates access to critical company knowledge, helping our teams move faster, personalize outreach, and close deals more efficiently."</p>
+      <p class="quote-attr">— Jeff Clark, COO · Dell Technologies</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════════════════════════
+     DATABRICKS SECTION
+════════════════════════════════ -->
+<section class="company-section">
+  <div class="container">
+
+    <div class="company-header">
+      <div class="company-logo-badge dbx-badge">DBX</div>
+      <div class="company-title-group">
+        <h2>Databricks</h2>
+        <p class="company-tagline">Customer since 2021 · $18.4M projected annual savings · 93% MAU</p>
+      </div>
+    </div>
+
+    <p class="section-label">Key use cases</p>
+    <div class="use-case-grid">
+
+      <div class="uc-card">
+        <div class="uc-icon dbx-icon">🧭</div>
+        <div class="uc-title">GTM Field Experience Agents</div>
+        <div class="uc-desc">Glean agents built across every step of the seller's journey — from pre-call prep to follow-up email drafts — reducing cognitive load and keeping reps focused on selling.</div>
+      </div>
+
+      <div class="uc-card">
+        <div class="uc-icon dbx-icon">⚡</div>
+        <div class="uc-title">Sales Onboarding Acceleration</div>
+        <div class="uc-desc">Ramp time for new sales and marketing hires cut by ~50% — from ~9 months to ~4.5 months — driving revenue impact weeks earlier. 2,000+ new hires annually benefit.</div>
+      </div>
+
+      <div class="uc-card">
+        <div class="uc-icon dbx-icon">👤</div>
+        <div class="uc-title">Customer 360 View</div>
+        <div class="uc-desc">Single view of a customer across Gong calls, support cases, Salesforce records, Slack threads, and email — so reps walk into every meeting fully informed.</div>
+      </div>
+
+      <div class="uc-card">
+        <div class="uc-icon dbx-icon">📋</div>
+        <div class="uc-title">Call Prep & Competitive Intel</div>
+        <div class="uc-desc">Reps find security docs, SOC 2 reports, and competitive battlecards in under 2 minutes — without pinging Slack or waiting on product/security teams.</div>
+      </div>
+
+      <div class="uc-card">
+        <div class="uc-icon dbx-icon">🔗</div>
+        <div class="uc-title">Salesforce & Gong Integration</div>
+        <div class="uc-desc">Auto-update SFDC fields and draft polished follow-up emails using Glean + Gong — removing manual CRM hygiene work and keeping deal momentum high.</div>
+      </div>
+
+      <div class="uc-card">
+        <div class="uc-icon dbx-icon">🏢</div>
+        <div class="uc-title">Company-Wide Knowledge Access</div>
+        <div class="uc-desc">Chrome extension deployed enterprise-wide, Glean embedded in Brickster sites via WebSDK, and powering Go Links — making knowledge ambient across every workflow.</div>
+      </div>
+
+    </div>
+
+    <!-- Metrics -->
+    <p class="section-label">Outcomes</p>
+    <div class="metrics-row">
+      <span class="metric-pill dbx-pill">🎯 93% monthly active users</span>
+      <span class="metric-pill dbx-pill">📈 86% AI Assistant adoption</span>
+      <span class="metric-pill dbx-pill">💡 50% faster sales onboarding</span>
+      <span class="metric-pill dbx-pill">💰 $18.4M projected annual savings</span>
+      <span class="metric-pill dbx-pill">⏱ 246,400+ hours saved per year</span>
+      <span class="metric-pill dbx-pill">🚀 2,470% projected ROI</span>
+    </div>
+
+    <!-- Quote -->
+    <div class="quote-block dbx-quote">
+      <p class="quote-text">"3 days ago a customer asks me for our SOC 2 report. Instead of spending 30 minutes slacking people & manually searching through our security center docs, Glean helped me find it in less than 2 minutes. Hands down one of the best tools to enhance employee productivity."</p>
+      <p class="quote-attr">— Danilo Vuk Capric, Sales Rep (112% quota attainment) · Databricks</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── Footer ── -->
+<footer class="footer">
+  <p><strong>Glean</strong> · AI-powered enterprise search &amp; knowledge platform · <strong>glean.com</strong></p>
+  <p style="margin-top:8px; font-size:12px;">Data sourced from internal Glean customer success materials, Gong call records, and Salesforce.</p>
+</footer>
+
+<script>
+  window.GleanBridge.postMessage({
+    actionId: 'export-pdf',
+    type: 'glean-add-menu',
+    metadata: { label: 'Export as PDF', icon: 'export' }
+  });
+  window.GleanBridge.onMessage('action', function(data) {
+    if (data.actionId === 'export-pdf') {
+      window.print();
+    }
+  });
+</script>
+
+</body>
+</html>
